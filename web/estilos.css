@@ -207,7 +207,8 @@ a.enlace:hover, button.enlace:hover, a:hover > .enlace, a:hover .enlace { backgr
 /* tarjetas */
 
 .tipos { padding-bottom: var(--aire); }
-.tipos-fija { overflow: hidden; }
+/* clip y no hidden: hidden deja que el navegador la recorra al usar el teclado */
+.tipos-fija { overflow: clip; }
 .tipos-pista {
   position: relative;
   display: flex;
@@ -233,7 +234,7 @@ a.enlace:hover, button.enlace:hover, a:hover > .enlace, a:hover .enlace { backgr
 .corre { padding: 0; }
 .corre .tipos-fija { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 .corre .tipos-pista { width: max-content; overflow: visible; scroll-snap-type: none; }
-.corre .tarjeta { flex-basis: min(28.5vw, 58vh); }
+.corre .tarjeta { flex: none; width: min(28.5vw, 58vh); }
 .corre .tarjeta:nth-child(even) { margin-top: 5vh; }
 .corre .tarjeta:nth-child(odd) { margin-bottom: 5vh; }
 .corre .tarjeta img { transform: translate3d(calc((var(--h, 0) - var(--i)) * 14%), 0, 0) scale(1.28); }
@@ -281,7 +282,7 @@ a.enlace:hover, button.enlace:hover, a:hover > .enlace, a:hover .enlace { backgr
 .vivo .plano-texto { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding-block: 0; pointer-events: none; opacity: calc(1 - (var(--p, 0) - .03) * 14); transform: translateY(calc(var(--p, 0) * -60svh)); }
 .vivo .plano-texto .ancha { font-size: clamp(2rem, 5.6vw, 6rem); }
 .vivo .comparador-linea { opacity: clamp(0, (var(--p, 0) - .5) * 30, 1); }
-.vivo .trazo { stroke-dasharray: 1 1.5; stroke-dashoffset: calc(1 - clamp(0, (var(--t, 0) - var(--d)) / .34, 1)); opacity: clamp(0, (var(--t, 0) - var(--d)) * 400, 1); }
+.vivo .trazo { stroke-dasharray: 1px 1.5px; stroke-dashoffset: calc(1px - 1px * clamp(0, (var(--t, 0) - var(--d)) / .34, 1)); opacity: clamp(0, (var(--t, 0) - var(--d)) * 400, 1); }
 .vivo .sombra { opacity: calc(var(--o) * clamp(0, (var(--t, 0) - var(--d)) / .34, 1)); }
 .vivo .plano-pasos { position: absolute; left: 50%; bottom: clamp(2rem, 6vh, 4rem); display: grid; translate: -50% 0; pointer-events: none; font-style: italic; text-align: center; white-space: nowrap; }
 .vivo .plano-pasos span { grid-area: 1 / 1; padding: .5rem 1.1rem .6rem; background: var(--papel); color: var(--tinta); }
@@ -295,7 +296,7 @@ a.enlace:hover, button.enlace:hover, a:hover > .enlace, a:hover .enlace { backgr
 .detalles { position: relative; padding: var(--aire) var(--margen); background: var(--papel); overflow: clip; }
 .detalles-titulo { margin-bottom: clamp(2.5rem, 5vw, 5rem); font-size: clamp(1.7rem, 3.4vw, 3.5rem); text-align: center; }
 .vivo .detalles { padding-top: 26svh; padding-bottom: 30svh; }
-.vivo .detalles-titulo { position: sticky; top: calc(50svh - .5em); margin-bottom: 34svh; font-size: clamp(3rem, 12.5vw, 15rem); letter-spacing: -.045em; white-space: nowrap; color: color-mix(in srgb, #e7e5dd calc(clamp(0, var(--t, 0) * 9, 1) * 100%), var(--tinta)); }
+.vivo .detalles-titulo { position: sticky; top: calc(50svh - .5em); margin-bottom: 34svh; font-size: clamp(3rem, 12.5vw, 15rem); letter-spacing: -.045em; color: color-mix(in srgb, #e7e5dd calc(clamp(0, var(--t, 0) * 9, 1) * 100%), var(--tinta)); opacity: clamp(0, (.42 - var(--t, 0)) * 8, 1); }
 .detalles-fotos { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(3rem, 7vw, 7rem) var(--margen); align-items: start; }
 .detalle-mueve { display: block; }
 .vivo .detalle-mueve { transform: translate3d(0, calc((.5 - var(--p, .5)) * var(--ritmo, 0px)), 0); }
@@ -472,7 +473,7 @@ a.enlace:hover, button.enlace:hover, a:hover > .enlace, a:hover .enlace { backgr
   .vivo .plano { height: 340svh; }
   .plano-pie { flex-direction: column; align-items: flex-start; gap: .4rem; }
 
-  .vivo .detalles-titulo { font-size: 17vw; }
+  .vivo .detalles-titulo { font-size: 13vw; }
   .detalles-fotos { grid-template-columns: 1fr 1fr; gap: 2.5rem .75rem; }
   .detalles-fotos .detalle { grid-column: auto; margin-top: 0; --ritmo: 0px; }
   .detalles-fotos .detalle:nth-child(1), .detalles-fotos .detalle:nth-child(2), .detalles-fotos .detalle:nth-child(5) { grid-column: 1 / -1; }
@@ -506,7 +507,10 @@ a.enlace:hover, button.enlace:hover, a:hover > .enlace, a:hover .enlace { backgr
 
   .canales { grid-template-columns: 1fr; }
   .canal a { padding: 1.1rem 1.25rem; }
-  .canal.principal a { gap: 1.1rem; padding: 1.5rem 1.25rem; }
+  .canal.principal a { gap: 1.1rem; padding: 1.6rem 1.25rem; }
+  .canal.principal .ancha { font-size: clamp(.95rem, 4.6vw, 1.3rem); line-height: 1.08; }
+  .canal.principal .flecha { width: 1.25rem; height: 1.25rem; }
+  .pie-base span { flex-basis: 100%; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,7 +12,7 @@ Son tres piezas independientes, sin código compartido ni paso de compilación:
 
 - `autocad/`: comandos en AutoLISP para AutoCAD 2025 para Mac. Los comandos llevan el prefijo `IE` (por ejemplo `IEVERSION`).
 - `sketchup/`: extensión en Ruby para SketchUp 2026. `ideaestudio.rb` solo registra la extensión; el código va en `ideaestudio/main.rb`, dentro del módulo `IdeaEstudio`.
-- `web/`: portafolio estático en HTML, CSS y JavaScript, sin frameworks ni dependencias (solo las tipografías de Google Fonts). Todos los textos, fotos y proyectos salen de `contenido.js`, que es el único archivo que edita la usuaria; `sitio.js` arma las tres páginas a partir de él. Tiene que seguir funcionando al abrir el HTML con doble clic, así que nada de módulos ni `fetch`. Los proyectos son reales; sus fotos originales están en `web/Proyectos/`, sin historial: no las modifiques, la página usa las copias JPG de `img/`. Proyecto Tania está con `oculto: true` porque la usuaria quitó su carpeta. `img/live-aeropuerto/recamara-dibujo.svg` está trazado sobre `recamara.jpg`: si cambia una, cambia la otra.
+- `web/`: portafolio estático en HTML, CSS y JavaScript, sin frameworks ni dependencias (solo las tipografías de Google Fonts). Todos los textos, fotos y proyectos salen de `contenido.js`, que es el único archivo que edita la usuaria; `sitio.js` arma las tres páginas a partir de él. Tiene que seguir funcionando al abrir el HTML con doble clic, así que nada de módulos ni `fetch`. Los efectos al bajar salen de un solo motor en `sitio.js` (`escena(elemento, tipo, efecto)`), que escribe un avance de 0 a 1 en variables de CSS; el elemento que se mide nunca es el que se mueve, y sin la clase `vivo` (equipos que piden menos movimiento) todo debe verse completo y quieto. `preparar-fotos.sh` crea las copias ligeras de `img/_ligeras/` e `img/indice.js`: hay que correrlo al agregar o cambiar fotos o el dibujo SVG, porque la página lee el dibujo de ese índice. Los proyectos son reales; sus fotos originales están en `web/Proyectos/`, sin historial: no las modifiques, la página usa las copias JPG de `img/`. Proyecto Tania está con `oculto: true` porque la usuaria quitó su carpeta. `img/live-aeropuerto/recamara-dibujo.svg` está trazado sobre `recamara.jpg`: si cambia una, cambia la otra.
 
 `proyectos/` guarda los archivos reales de clientes (`.dwg`, `.skp`). Git los ignora, así que no tienen historial para recuperarlos: trabaja sobre una copia y no sobrescribas los originales.
 
@@ -21,6 +21,9 @@ Son tres piezas independientes, sin código compartido ni paso de compilación:
 ```bash
 # Ver la web
 open web/index.html
+
+# Después de agregar o cambiar fotos de la web
+bash web/preparar-fotos.sh
 
 # Revisar la sintaxis de la extensión de SketchUp
 /usr/bin/ruby -c sketchup/ideaestudio.rb

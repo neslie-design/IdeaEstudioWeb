@@ -357,7 +357,6 @@
           <button class="visor-lado der" type="button" aria-label="Foto siguiente"></button>
           <button class="visor-cerrar enlace" type="button">Cerrar</button>
         </dialog>`;
-      visor();
     }
   };
 
@@ -509,7 +508,9 @@
     medirTipos = () => {
       corre = !quieto && amplia.matches;
       tipos.classList.toggle("corre", corre);
-      recorrido = corre ? Math.max(0, pista.offsetWidth - fijaT.clientWidth) : 0;
+      // Se mide hasta la última tarjeta: Safari calcula más corto el ancho de la pista
+      const fin = cartas[ultima].offsetLeft + cartas[ultima].offsetWidth + cartas[0].offsetLeft;
+      recorrido = corre ? Math.max(0, fin - fijaT.clientWidth) : 0;
       tipos.style.height = corre ? `calc(100vh + ${recorrido}px)` : "";
       if (!corre) pista.style.transform = "";
     };
@@ -722,6 +723,8 @@
     telon.getAnimations().forEach(x => x.cancel());
     telon.classList.remove("puesto");
   });
+
+  if (abierto) visor();
 
   // Al llegar con #estudio o #contacto, la sección se crea después: hay que ir a ella
   if (pagina !== "proyectos" && location.hash) saltarA(destino(location.hash) || 0);
