@@ -20,7 +20,7 @@ una() {
   b="$tmp/$(echo "$f" | tr '/ ' '__')"
   sips -s format bmp -z 1 1 "$f" --out "$b.bmp" >/dev/null 2>&1
   inicio=$(od -An -tu4 -j10 -N4 "$b.bmp" | tr -d ' ')
-  color=$(od -An -tx1 -j"$inicio" -N3 "$b.bmp" | awk '{print "#" $3 $2 $1}')
+  color=$(od -An -tx1 -j"$inicio" -N3 "$b.bmp" | awk 'NF{print "#" $3 $2 $1; exit}')
   printf '  "%s": [%s, %s, "%s"],\n' "$f" "$w" "$h" "$color" > "$b.txt"
 }
 export -f una

@@ -5,10 +5,14 @@
    comillas "así", guarda y recarga la página en el navegador.
 
    LO QUE FALTA QUE LLENES
-   - contacto: tu correo, Instagram y ciudad.
+   - contacto: tu ciudad, si quieres que aparezca al final de la página.
    - estudio: tu historia y cómo trabajas.
    - Los textos de los proyectos se escribieron viendo las fotos:
      corrígelos a tu gusto.
+
+   SI AGREGAS O CAMBIAS FOTOS
+   La página funciona igual. Para que además carguen rápido, pídele a
+   Claude que corra "preparar-fotos.sh".
 
    PARA AGREGAR UN PROYECTO
    1. Crea una carpeta dentro de "img", por ejemplo: img/casa-lopez
@@ -43,9 +47,15 @@ const CONTENIDO = {
     whatsappBoton: "Escríbeme por WhatsApp",
     whatsappMensaje: "Hola, vi tu portafolio y me gustaría platicar contigo sobre un proyecto.",
 
-    correo: "hola@tu-estudio.com",
-    instagram: "tu.estudio",
-    ciudad: "Tu ciudad"
+    /* El saludo cuando te escriben desde la página de un proyecto.
+       {proyecto} se cambia solo por el nombre del que estaban viendo. */
+    whatsappMensajeProyecto: "Hola, vi el proyecto {proyecto} en tu portafolio y me gustaría platicar contigo.",
+
+    /* Para quitar cualquiera de estos, déjalo vacío: "" */
+    correo: "idea_estudio@outlook.com",
+    instagram: "ideaestudiointerior",
+    tiktok: "ideaestudio0",
+    ciudad: ""
   },
 
   /* Los proyectos que se van alternando al abrir la página, por su id. */
@@ -71,7 +81,8 @@ const CONTENIDO = {
      escribe: plano: null, */
   plano: {
     titulo: "Del plano al espacio",
-    texto: "Arrastra la línea para ver el dibujo convertirse en lugar.",
+    pasos: ["Primero, el dibujo", "Después, el lugar"],
+    texto: "Arrastra la línea para volver al dibujo.",
     dibujo: "img/live-aeropuerto/recamara-dibujo.svg",
     foto: "img/live-aeropuerto/recamara.jpg",
     descripcion: "Recámara con cabecera de madera clara, burós flotantes y lámpara de tela",

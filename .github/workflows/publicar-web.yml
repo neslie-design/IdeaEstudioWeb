@@ -1,0 +1,33 @@
+# Publica la carpeta web/ en ideaestudiointerior.com cada vez que se sube un cambio.
+name: Publicar la web
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/publicar-web.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Quitar lo que no es parte de la página
+        run: rm -f web/preparar-fotos.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+      - id: publicacion
+        uses: actions/deploy-pages@v5
