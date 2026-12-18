@@ -1,0 +1,23 @@
+# Archivos de clientes: pesados y privados, se respaldan aparte
+proyectos/*
+!proyectos/.gitkeep
+
+# Respaldos y temporales de AutoCAD y SketchUp
+*.bak
+*.sv$
+*.dwl
+*.dwl2
+*.skb
+plot.log
+
+.DS_Store
+.claude/settings.local.json
+
+# Fotos originales: pesadas y sin copia en GitHub, se respaldan aparte
+web/Proyectos/
+
+# Proyecto guardado, sin mostrar en la página
+web/img/**/proyecto-tania/
+
+# Respaldos locales de la página
+respaldos/
